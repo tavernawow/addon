@@ -1,0 +1,36 @@
+name: Release
+
+# Pushing a tag like v0.4.0 tests the code, builds Taverna-0.4.0.zip and
+# publishes it as a GitHub release. The tag must match "## Version" in
+# taverna.toc: that is the version players see in the game.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LuaJIT and luacheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends luajit lua-check zip
+
+      - name: Check that the tag matches the addon version
+        run: scripts/version.sh --check "${GITHUB_REF_NAME}"
+
+      - name: Test and build the archive
+        run: scripts/package.sh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" .release/*.zip \
+            --title "Taverna ${GITHUB_REF_NAME#v}" \
+            --generate-notes

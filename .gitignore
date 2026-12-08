@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+.vscode/
+*.zip
+.release/
+
+# Probe output and saved variables copied out of the game: they hold real
+# character names, guild notes and the guild's message of the day.
+logs/

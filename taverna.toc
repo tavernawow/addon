@@ -1,0 +1,41 @@
+## Interface: 16001
+## Title: Taverna
+## Notes: Taverna addon for WoW Forever.
+## Notes-ruRU: Аддон Taverna для WoW Forever.
+## Author: devdammit
+## Version: 0.4.0
+## IconTexture: Interface\Icons\INV_Drink_05
+## SavedVariables: TavernaDB
+## SavedVariablesPerCharacter: TavernaCharDB
+
+locales\enUS.lua
+locales\ruRU.lua
+
+core\init.lua
+core\events.lua
+core\database.lua
+core\slash.lua
+
+engine\util.lua
+engine\store.lua
+engine\sync.lua
+engine\kernel.lua
+engine\codec.lua
+engine\link.lua
+
+adapters\ports.lua
+adapters\roster.lua
+adapters\transport.lua
+bootstrap.lua
+
+ui\shell.lua
+
+modules\lfg\domain.lua
+modules\lfg\party_wow.lua
+modules\lfg\ui.lua
+modules\online\domain.lua
+modules\online\ui.lua
+modules\notes\domain.lua
+modules\notes\ui.lua
+
+taverna.lua
