@@ -31,4 +31,6 @@ jobs:
         with:
           name: Taverna
           path: .release/*.zip
+          # .release is a dot-directory, which this action skips by default.
+          include-hidden-files: true
           if-no-files-found: error

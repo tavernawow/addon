@@ -75,7 +75,7 @@ Layout:
 ### Releasing
 
 1. Bump `## Version` in `taverna.toc`.
-2. Commit and push a tag with the same number: `git tag v0.5.0 && git push origin main v0.5.0`.
+2. Commit and push a tag with the same number: `git tag v0.5.0 && git push origin master v0.5.0`.
 
 GitHub Actions runs the tests, builds the archive and publishes it under Releases. The release stops if the tag does not match the version in `taverna.toc`.
 
